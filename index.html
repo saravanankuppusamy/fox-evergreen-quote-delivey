@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Evergreen Insurance training project with a responsive quote calculator." />
+  <title>Evergreen Insurance — Get a Quote</title>
+
+  <!-- Bootstrap 5 supplies the responsive grid, navigation, forms, cards, and utility classes. -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Project-specific colors and component styling. -->
+  <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+  <!-- Built from html-partials/header.html -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+      <div class="container">
+        <a class="navbar-brand" href="#home">Evergreen Insurance</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMain"
+          aria-controls="navMain"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#quote">Coverage</a></li>
+            <li class="nav-item"><a class="nav-link" href="#testimonials">Customers</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Built from html-partials/hero.html -->
+    <section id="home" class="hero py-5 text-center text-white bg-success">
+      <div class="container">
+        <h1 class="display-5 fw-bold">Coverage that grows with you</h1>
+        <p class="lead tagline">Get a personalized quote in under a minute.</p>
+        <a class="btn btn-light btn-lg mt-2" href="#quote">Start Your Quote</a>
+      </div>
+    </section>
+
+    <!-- Built from html-partials/quote-form.html -->
+    <section id="quote" class="quote-form-section container py-4">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="card-title">Get Your Quote</h2>
+          <p class="text-muted">Complete the form to calculate an illustrative monthly premium.</p>
+
+          <form id="quote-form" class="quote-form row g-3">
+            <div class="col-md-6">
+              <label for="fullName" class="form-label">Full Name</label>
+              <input type="text" id="fullName" class="form-control" placeholder="Jane Doe" required />
+            </div>
+
+            <div class="col-md-3">
+              <label for="zip" class="form-label">ZIP Code</label>
+              <input
+                type="text"
+                id="zip"
+                class="form-control"
+                placeholder="02101"
+                inputmode="numeric"
+                pattern="[0-9]{5}"
+                maxlength="5"
+                title="Enter a five-digit ZIP code"
+                required
+              />
+            </div>
+
+            <div class="col-md-3">
+              <label for="coverageType" class="form-label">Coverage Type</label>
+              <select id="coverageType" class="form-select" required>
+                <option value="">Select coverage</option>
+                <option value="auto">Auto</option>
+                <option value="home">Home</option>
+                <option value="renters">Renters</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="coverageAmount" class="form-label">
+                Coverage Amount: <span id="coverageAmountDisplay">$50,000</span>
+              </label>
+              <input
+                type="range"
+                id="coverageAmount"
+                class="form-range"
+                min="10000"
+                max="500000"
+                step="10000"
+                value="50000"
+              />
+              <div class="d-flex justify-content-between small text-muted" aria-hidden="true">
+                <span>$10,000</span>
+                <span>$500,000</span>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-success">Calculate Premium</button>
+              <button type="reset" class="btn btn-outline-secondary ms-2">Reset</button>
+            </div>
+          </form>
+
+          <div id="premium-box" class="premium-box mt-4" role="status" aria-live="polite" hidden>
+            <div class="premium-label text-muted">Estimated Monthly Premium</div>
+            <div class="premium-value display-6 fw-bold" id="premium-value">$0</div>
+            <p class="mb-0 small">Training estimate only; this is not a binding insurance offer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built from html-partials/testimonials.html -->
+    <section id="testimonials" class="testimonials container py-5">
+      <h2 class="text-center mb-4">What our customers say</h2>
+
+      <div class="testimonial-row row g-4">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <p class="card-text">“Switched in five minutes. Saved $40 a month.”</p>
+              <footer class="blockquote-footer mt-2">M. Alvarez, Boston</footer>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <p class="card-text">“The claim process was painless. Honestly surprised.”</p>
+              <footer class="blockquote-footer mt-2">T. Nguyen, Quincy</footer>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <p class="card-text">“Renters coverage at a price I expected. No surprises.”</p>
+              <footer class="blockquote-footer mt-2">J. O'Connor, Cambridge</footer>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Built from html-partials/footer.html -->
+  <footer id="contact" class="site-footer py-3 text-center bg-dark text-light">
+    <p class="mb-0">&copy; 2026 Evergreen Insurance. For training purposes only.</p>
+  </footer>
+
+  <!-- Bootstrap JavaScript controls the mobile navigation menu. -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- The supplied calculator defines calculatePremium(). -->
+  <script src="js/quote-calc.js"></script>
+
+  <!-- Page wiring: reads form values, calls the calculator, and updates the page. -->
+  <script>
+    const quoteForm = document.getElementById("quote-form");
+    const coverageAmount = document.getElementById("coverageAmount");
+    const coverageAmountDisplay = document.getElementById("coverageAmountDisplay");
+    const premiumBox = document.getElementById("premium-box");
+    const premiumValue = document.getElementById("premium-value");
+
+    const currencyFormatter = new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    });
+
+    function updateCoverageDisplay() {
+      coverageAmountDisplay.textContent = currencyFormatter.format(
+        Number(coverageAmount.value)
+      );
+    }
+
+    coverageAmount.addEventListener("input", updateCoverageDisplay);
+
+    quoteForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (!quoteForm.checkValidity()) {
+        quoteForm.reportValidity();
+        return;
+      }
+
+      const coverageType = document.getElementById("coverageType").value;
+      const amount = Number(coverageAmount.value);
+      const premium = calculatePremium(coverageType, amount);
+
+      premiumValue.textContent = currencyFormatter.format(premium);
+      premiumBox.hidden = false;
+    });
+
+    quoteForm.addEventListener("reset", function () {
+      window.setTimeout(function () {
+        updateCoverageDisplay();
+        premiumBox.hidden = true;
+        premiumValue.textContent = "$0";
+      }, 0);
+    });
+
+    updateCoverageDisplay();
+  </script>
+</body>
+</html>
